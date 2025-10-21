@@ -1,0 +1,142 @@
+<?php 
+ $pdo=new PDO('mysql:host=localhost;dbname=active1;charset=utf8mb4','root', ''); 
+session_start();
+$id = $_GET["id"];
+ ?>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الفعالية - دليل فعاليات المدينة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/logo.png" alt="شعار دليل فعاليات المدينة" width="40" height="40" class="d-inline-block align-text-top me-2"> دليل فعاليات المدينة
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.php">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="events.php">الفعاليات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.php">عن الدليل</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.php">اتصل بنا</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <div id="eventDetails">
+         <?php
+          $stmt = $pdo->query("SELECT * FROM evente where id = $id"); 
+while ( $row = $stmt->fetch(PDO::FETCH_ASSOC) ) { 
+
+         
+      echo   "
+        <div class='row'>
+            <div class='col-md-8'>
+                <img src='".$row['image']."' class='img-fluid rounded mb-4' >
+                <h1>".$row['title']."</h1>
+                <div class='d-flex align-items-center mb-3'>
+                    <span class='badge bg-primary me-2'>".$row['category']."</span>
+                    <span class='text-muted'><i class='far fa-calendar-alt me-1'></i>".$row['event_date']."</span>
+                
+                    <span class='text-muted ms-3'><i class='fas fa-map-marker-alt me-1'></i>".$row['location']."</span>
+                </div>
+                <p>".$row['description']."</p>
+                
+               
+            </div>
+            <div class='col-md-4'>
+                <div class='card'>
+                    <div class='card-header'>
+                        <h5 class='card-title mb-0'>معلومات الفعالية</h5>
+                    </div>
+                    <div class='card-body'>
+                        <p><strong>التاريخ:</strong>".$row['event_date']."</p>
+                    
+                        <p><strong>المكان:</strong>".$row['location']."</p>
+                        <p><strong>التصنيف:</strong> ".$row['category']."</p>
+                    </div>
+                </div>
+                
+                <div class='card mt-4'>
+                    <div class='card-header'>
+                        <h5 class='card-title mb-0'>فعاليات ذات صلة</h5>
+                    </div>
+                
+                   
+                </div>
+            </div>
+        </div>
+    ";
+}
+         
+         ?>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>دليل فعاليات المدينة</h5>
+                    <p>منصة شاملة للتعريف بجميع الفعاليات والأنشطة في المدينة.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">الرئيسية</a></li>
+                        <li><a href="events.html" class="text-white">الفعاليات</a></li>
+                        <li><a href="about.html" class="text-white">عن الدليل</a></li>
+                        <li><a href="contact.html" class="text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>تواصل معنا</h5>
+                    <p>البريد الإلكتروني: info@cityevents.com</p>
+                    <p>الهاتف: 0123456789</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">© 2025 دليل فعاليات المدينة. جميع الحقوق محفوظة.</p>
+                <p>تم إنشاء هذا الموقع كجزء من مشروع مقرر BWP401</p>
+                <p>فريق العمل: [أسماء الطلاب]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   
+</body>
+
+</html>
